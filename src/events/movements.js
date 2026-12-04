@@ -4,16 +4,20 @@
  * You need to display coordinates as follows : "x: 232, y: 332"
  */
 export function mouseMovements() {
-  // Write your code here
+  const coordinates = document.getElementById("mouse-coordinates");
+  document.addEventListener("mousemove", (event) => {
+    coordinates.textContent =
+      "x: " + event.clientX + ", " + "y: " + event.clientY;
+  });
 }
 
 const randomRGB = () => {
-  const o = Math.round
-  const r = Math.random
-  const s = 255
-  return `rgba(${o(r() * s)},${o(r() * s)},${o(r() * s)})`
-}
-let enteringColor = ''
+  const o = Math.round;
+  const r = Math.random;
+  const s = 255;
+  return `rgba(${o(r() * s)},${o(r() * s)},${o(r() * s)})`;
+};
+let enteringColor = "";
 
 /**
  * On the page, you have an input with the id "focus-me".
@@ -25,7 +29,23 @@ let enteringColor = ''
  * 3. When the input loses focus, reset the border color to the one it had before focus.
  */
 export function hoverFocusAndBlur() {
-  // Write your code here
+  const input = document.getElementById("focus-me");
+  const label = document.querySelector('label[for="focus-me"]');
+  const orinput = input.textContent;
+  const orlabel = label.textContent;
+
+  input.addEventListener("mouseenter", () => {
+    label.textContent = "Yes, you hover me !";
+  });
+  input.addEventListener("mouseleave", () => {
+    label.textContent = orlabel;
+  });
+  input.addEventListener("focus", () => {
+    input.style.borderColor = randomRGB();
+  });
+  input.addEventListener("blur", () => {
+    input.style.borderColor = orinput;
+  });
 }
 
 /**
