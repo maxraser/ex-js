@@ -30,21 +30,21 @@ let enteringColor = "";
  */
 export function hoverFocusAndBlur() {
   const input = document.getElementById("focus-me");
-  const label = document.querySelector('label[for="focus-me"]');
-  const orinput = input.textContent;
-  const orlabel = label.textContent;
+  const labels = document.querySelectorAll('label[for="focus-me"]');
+  enteringColor = getComputedStyle(input).borderColor;
+  const orlabels = Array.from(labels, (l) => l.textContent);
 
   input.addEventListener("mouseenter", () => {
-    label.textContent = "Yes, you hover me !";
+    labels.forEach((l) => (l.textContent = "Yes, you hover me !"));
   });
   input.addEventListener("mouseleave", () => {
-    label.textContent = orlabel;
+    labels.forEach((l, i) => (l.textContent = orlabels[i]));
   });
   input.addEventListener("focus", () => {
     input.style.borderColor = randomRGB();
   });
   input.addEventListener("blur", () => {
-    input.style.borderColor = orinput;
+    input.style.borderColor = enteringColor;
   });
 }
 
@@ -56,5 +56,14 @@ export function hoverFocusAndBlur() {
  * Also apply this new color to the text of the input's labels.
  */
 export function changesOnInputEvents() {
-  // Write your code here
+  const input = document.getElementById("focus-me");
+  const labels = document.querySelectorAll('label[for="focus-me"]');
+  enteringColor = getComputedStyle(input).borderColor;
+  const orlabels = Array.from(labels, (l) => l.textContent);
+
+  input.addEventListener("input", () => {
+    const color = randomRGB();
+    enteringColor = color;
+    labels.forEach((l) => (l.style.color = color));
+  });
 }
